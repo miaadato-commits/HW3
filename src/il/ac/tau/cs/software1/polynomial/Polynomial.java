@@ -157,8 +157,16 @@ public class Polynomial {
 	 * @post: this polynomial is not changed
 	 */
 	public Polynomial getFirstDerivation() {
-		// TODO (Question 5): implement
-		return null;
+		if(this.degree == 0) {
+			Polynomial res_polly = new Polynomial();
+			return res_polly;
+		}
+		double[] res = new double[this.degree];
+		for(int i=0;i<this.degree;i++) {
+			res[i] = this.polyArr[i+1]*(i+1);
+		}
+		Polynomial res_polly = new Polynomial(res);
+		return res_polly;
 	}
 
 	/*
