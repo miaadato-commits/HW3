@@ -1,5 +1,6 @@
 package il.ac.tau.cs.software1.collections;
 
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -11,9 +12,45 @@ public class CollectionsExercise {
 	 * @post: the given list and the maps in it are not changed
 	 */
 	public static Map<Character, Integer> processDicts(List<Map<Character, Set<String>>> mapsList) { // Question 14
-		// TODO: implement
-		return null;
+		Map<Character, Map<String, Integer>> auxMap = new HashMap<>();
+		// build auxmap
+		for(Map<Character, Set<String>> dict: mapsList) {
+			for (Map.Entry<Character, Set<String>> entry : dict.entrySet()) {
+					Character key = entry.getKey();
+					Set<String> value = entry.getValue();
+					Map<String, Integer> key_map = new HashMap<>();
+					if(auxMap.containsKey(key)) {
+						key_map = auxMap.get(key);
+					}
+					for(String st : value) {
+						if(key_map.containsKey(st)) {
+							Integer st_val = key_map.get(st);
+							key_map.put(st, st_val+1);
+						}
+						else{
+							key_map.put(st, 1);
+						}
+					}
+					auxMap.put(key,key_map);
+		}
 	}
+	// go over auxMap
+	Map<Character, Integer> res = new HashMap<>();
+	for (Map.Entry<Character, Map<String, Integer>> entry : auxMap.entrySet()) {
+		Character ch = entry.getKey();
+		Map<String, Integer> ch_map = entry.getValue();
+		// finds maximum value
+		int max_count = 0;
+		for(Integer st_count : ch_map.values()) {
+			if (st_count > max_count){
+				max_count = st_count;
+			}
+		}
+		res.put(ch,max_count);
+	}
+	return res;
+	
+}
 
 	/*
 	 * @pre: p is a prime number
