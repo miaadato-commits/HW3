@@ -99,9 +99,29 @@ public class Polynomial {
 	 * @post: this polynomial and the given polynomial are not changed
 	 */
 	public Polynomial adds(Polynomial polynomial) {
-		// TODO (Question 3): implement
-		return null;
-
+		int bigger_deg;
+		Polynomial smaller;
+		Polynomial bigger;
+		if(this.degree >= polynomial.degree) {
+			bigger_deg = this.degree;
+			smaller = polynomial;
+			bigger = this;
+		}
+		else {
+			bigger_deg = polynomial.degree;
+			smaller = this;
+			bigger = polynomial;
+		}
+		double[] res = new double[bigger_deg + 1];
+		double[] small_poly = new double[bigger_deg + 1];
+		for(int i=0;i<=smaller.degree;i++) {
+			small_poly[i] = smaller.polyArr[i];
+		}
+		for(int i=0; i< res.length;i++) {
+			res[i] = small_poly[i] + bigger.polyArr[i];
+		}
+		Polynomial res_polly = new Polynomial(res);
+		return res_polly;
 	}
 
 	/*
