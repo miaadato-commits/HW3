@@ -63,7 +63,34 @@ public class Polynomial {
 	 * @pre: n >= 0
 	 */
 	public void setCoefficient(int n, double c) {
-		// TODO (Question 2): implement
+		if( n> this.degree && c == 0.0) {
+			return;
+		}
+		if(n > this.degree){
+			double[] tmp_polyArr = new double[n+1];
+			for(int i=0; i<=this.degree; i++) {
+				tmp_polyArr[i] = this.polyArr[i];
+			}
+			for(int j=this.degree+1; j<n ;j++) {
+				tmp_polyArr[j] = 0.0;
+			}
+			tmp_polyArr[n] = c;
+			this.polyArr = tmp_polyArr;
+			this.degree = n;
+		}
+		else {
+			if(n==this.degree && c==0.0) {
+				this.polyArr[n] = c; 
+				for(int i=this.degree;i>=0;i--) {
+					if(this.polyArr[i] != 0) {
+						this.degree = i;
+						return;
+					}
+				}
+				this.degree = 0;
+			}
+			this.polyArr[n] = c;
+		}
 	}
 
 	/*
@@ -74,6 +101,7 @@ public class Polynomial {
 	public Polynomial adds(Polynomial polynomial) {
 		// TODO (Question 3): implement
 		return null;
+
 	}
 
 	/*
