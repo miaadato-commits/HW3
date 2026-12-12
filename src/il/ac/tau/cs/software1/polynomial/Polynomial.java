@@ -130,8 +130,12 @@ public class Polynomial {
 	 * @post: this polynomial is not changed
 	 */
 	public Polynomial multiply(double a) {
-		// TODO (Question 3): implement
-		return null;
+		double[] res = new double[this.degree + 1];
+		for(int i = 0; i<res.length;i++) {
+			res[i] = a*this.polyArr[i];
+		}
+		Polynomial res_poly = new Polynomial(res);
+		return res_poly;
 	}
 
 	/*
